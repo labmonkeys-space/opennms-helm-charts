@@ -292,18 +292,8 @@ install-postgres: kind-create
 	@echo -n "🚀 Install Postgres Cluster   ... "
 	@kubectl apply -f stubs/postgres/pg-database.yaml 2>&1>>$(CNPG_INSTALL_LOGOUTPUT) || { cat $(CNPG_INSTALL_LOGOUTPUT); exit 1; }
 	@echo "$(OK)"
-	@echo -n "⏱️ Waiting for database init  ... "
-	@kubectl wait --for=create --timeout=300s job/cluster-helm-lint-1-initdb -n default 2>&1>>$(CNPG_INSTALL_LOGOUTPUT) && kubectl wait --for=condition=complete --timeout=900s job/cluster-helm-lint-1-initdb -n default 2>&1>>$(CNPG_INSTALL_LOGOUTPUT) || { cat $(CNPG_INSTALL_LOGOUTPUT); exit 1; }
-	@echo "$(OK)"
-	@echo -n "⏱️ Waiting for primary pod    ... "
-	@for i in $$(seq 1 60); do \
-		kubectl get pod/cluster-helm-lint-1 -n default >/dev/null 2>&1 && break; \
-		sleep 2; \
-	done
-	@kubectl get pod/cluster-helm-lint-1 -n default >/dev/null 2>&1 || { echo "$(ERROR) timed out waiting for cluster-helm-lint-1 to be created"; exit 1; }
-	@echo "$(OK)"
-	@echo -n "⏱️ Waiting for startup        ... "
-	@kubectl wait --for=condition=ready --timeout=300s pod/cluster-helm-lint-1 -n default 2>&1>>$(CNPG_INSTALL_LOGOUTPUT) || { cat $(CNPG_INSTALL_LOGOUTPUT); exit 1; }
+	@echo -n "⏱️ Waiting for database       ... "
+	@kubectl wait --for=condition=Ready --timeout=900s cluster/cluster-helm-lint -n default 2>&1>>$(CNPG_INSTALL_LOGOUTPUT) || { cat $(CNPG_INSTALL_LOGOUTPUT); exit 1; }
 	@echo "$(OK)"
 
 .PHONY: clean-postgres
