@@ -20,7 +20,7 @@ A Helm chart for Kubernetes
 | autoscaling.minReplicas | int | `1` |  |
 | configRenderer.image.pullPolicy | string | `"IfNotPresent"` |  |
 | configRenderer.image.repository | string | `"docker.io/alpine"` |  |
-| configRenderer.image.tag | string | `"3.24"` |  |
+| configRenderer.image.tag | string | `"3.25"` |  |
 | coreInit.skipWhenCurrent | bool | `false` |  |
 | daemons.ackd.enabled | bool | `false` |  |
 | elasticsearch.auth.existingSecret | string | `""` |  |
