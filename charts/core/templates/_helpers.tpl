@@ -396,7 +396,7 @@ Whitelist mapping chart-known daemon short names → upstream env-var stems.
 Disabling `core.daemons.<short>.enabled = false` projects
 `CORE_SERVICE_<STEM>_ENABLED=false` into both Core containers.
 
-Evidence the env-var path exists upstream (opennms/horizon:36.0.0
+Evidence the env-var path exists upstream (opennms/horizon:37.0.0
 /opt/opennms/etc/service-configuration.xml):
 
   <service enabled="${env:CORE_SERVICE_ACKD_ENABLED|true}"><name>OpenNMS:Name=Ackd</name></service>
@@ -405,7 +405,6 @@ To add the next daemon: append one entry below AND mention it in values.yaml.
 */}}
 {{- define "core.daemonsEnvWhitelist" -}}
 ackd: ACKD
-actiond: ACTIOND
 bsmd: BSMD
 collectd: COLLECTD
 discovery: DISCOVERY
@@ -418,7 +417,6 @@ pollerd: POLLERD
 queued: QUEUED
 rtcd: RTCD
 scriptd: SCRIPTD
-statsd: STATSD
 telemetryd: TELEMETRYD
 ticketer: TICKETER
 {{- end }}
