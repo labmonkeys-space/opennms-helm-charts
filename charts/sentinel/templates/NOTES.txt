@@ -39,11 +39,10 @@ calls. When unset, the chart starts Sentinel in `-f` mode (no SCV
 registration) — useful for local lab installs.
 
 ==============================================================================
-3. The chart uses an etc-overlay, not confd
+3. The chart uses an etc-overlay
 ==============================================================================
 Configuration .cfg files are rendered by Helm and substituted at pod start by
-an envsubst init container. The upstream confd YAML is mounted as an empty
-document so confd produces nothing that conflicts with the etc-overlay.
+an envsubst init container.
 
 To inject additional .cfg files, populate `extraConfigFiles` in your values:
 

@@ -10,7 +10,6 @@ tests:
     set:
       daemons:
         ackd: {enabled: false}
-        actiond: {enabled: false}
         bsmd: {enabled: false}
         collectd: {enabled: false}
         discovery: {enabled: false}
@@ -23,19 +22,12 @@ tests:
         queued: {enabled: false}
         rtcd: {enabled: false}
         scriptd: {enabled: false}
-        statsd: {enabled: false}
         telemetryd: {enabled: false}
         ticketer: {enabled: false}
     asserts:
       - contains:
           path: spec.template.spec.containers[0].env
           content: {name: CORE_SERVICE_POLLERD_ENABLED, value: "false"}
-      - contains:
-          path: spec.template.spec.containers[0].env
-          content: {name: CORE_SERVICE_STATSD_ENABLED, value: "false"}
-      - contains:
-          path: spec.template.spec.containers[0].env
-          content: {name: CORE_SERVICE_ACTIOND_ENABLED, value: "false"}
       - contains:
           path: spec.template.spec.containers[0].env
           content: {name: CORE_SERVICE_TELEMETRYD_ENABLED, value: "false"}
@@ -57,3 +49,10 @@ tests:
     asserts:
       - failedTemplate:
           errorPattern: 'unknown daemon "nosuchd"'
+  - it: rejects actiond, which Horizon 37 removed
+    set:
+      daemons:
+        actiond: {enabled: false}
+    asserts:
+      - failedTemplate:
+          errorPattern: 'unknown daemon "actiond"'
