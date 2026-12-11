@@ -97,7 +97,14 @@ jobs:
             digest=$(sed -n 's/^Digest: //p' <<<"$out")
             [[ "$digest" == sha256:* ]] || { echo "no digest in helm push output for $tgz" >&2; exit 1; }
             chart=$(helm show chart "$tgz" | sed -n 's/^name: //p')
-            cosign sign --yes "$repo/$chart@$digest"
+            # Rekor answers HTTP 500 at times, and a failed run cannot simply be
+            # re-run once chart-releaser has created the Releases (RELEASING.md §8).
+            for attempt in 1 2 3 4 5; do
+              cosign sign --yes "$repo/$chart@$digest" && break
+              (( attempt < 5 )) || { echo "cosign sign failed 5 times for $repo/$chart@$digest" >&2; exit 1; }
+              echo "cosign sign failed for $repo/$chart (attempt $attempt), retrying in $((attempt * 30))s" >&2
+              sleep $((attempt * 30))
+            done
             echo "${digest#sha256:}  $repo/$chart" >> provenance-subjects.txt
             sha256sum "$tgz" | sed "s|  .*/|  |" >> provenance-subjects.txt
           done
