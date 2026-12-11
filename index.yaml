@@ -2,6 +2,21 @@ apiVersion: v1
 entries:
   core:
   - apiVersion: v2
+    appVersion: 37.0.0
+    created: "2026-12-11T10:33:51.417944046Z"
+    description: A Helm chart for Kubernetes
+    digest: 59c1adeb1271c1bec3af82baa768415a0ecc07004dad7ebfa5cfcd04a7d8446a
+    icon: https://avatars.githubusercontent.com/u/2972482?s=200&v=4
+    maintainers:
+    - email: ronny@no42.org
+      name: indigo423
+      url: https://github.com/indigo423
+    name: core
+    type: application
+    urls:
+    - https://github.com/labmonkeys-space/opennms-helm-charts/releases/download/core-0.6.0/core-0.6.0.tgz
+    version: 0.6.0
+  - apiVersion: v2
     appVersion: 36.0.5
     created: "2026-10-22T22:49:58.972964824Z"
     description: A Helm chart for Kubernetes
@@ -228,6 +243,20 @@ entries:
     version: 0.1.0
   minion:
   - apiVersion: v2
+    appVersion: 37.0.0
+    created: "2026-12-11T10:33:51.690201327Z"
+    description: A Helm chart for Kubernetes
+    digest: cc4d5b8a1bf17d1610ce04a4a15de0bba7bbfca657da3bc17322e0aa0b1b4188
+    maintainers:
+    - email: ronny@no42.org
+      name: indigo423
+      url: https://github.com/indigo423
+    name: minion
+    type: application
+    urls:
+    - https://github.com/labmonkeys-space/opennms-helm-charts/releases/download/minion-0.6.0/minion-0.6.0.tgz
+    version: 0.6.0
+  - apiVersion: v2
     appVersion: 36.0.5
     created: "2026-10-22T22:49:59.219711643Z"
     description: A Helm chart for Kubernetes
@@ -424,6 +453,31 @@ entries:
     - https://github.com/labmonkeys-space/opennms-helm-charts/releases/download/minion-0.1.0/minion-0.1.0.tgz
     version: 0.1.0
   opennms-stack:
+  - apiVersion: v2
+    appVersion: 37.0.0
+    created: "2026-12-11T10:33:51.923092886Z"
+    dependencies:
+    - name: core
+      repository: file://../core
+      version: =0.6.0
+    - name: sentinel
+      repository: file://../sentinel
+      version: =0.6.0
+    description: 'Umbrella Helm chart bundling OpenNMS Horizon Core and Sentinel for
+      the central OpenNMS site. Connects to BYO Postgres, Kafka, and Elasticsearch.
+      Minion is deployed independently per remote location and is NOT part of this
+      umbrella. '
+    digest: 524a97de245d4e0bfd3bfbee6be4ac21d66893fa967262f094180f35848645d0
+    icon: https://avatars.githubusercontent.com/u/2972482?s=200&v=4
+    maintainers:
+    - email: ronny@no42.org
+      name: indigo423
+      url: https://github.com/indigo423
+    name: opennms-stack
+    type: application
+    urls:
+    - https://github.com/labmonkeys-space/opennms-helm-charts/releases/download/opennms-stack-0.6.0/opennms-stack-0.6.0.tgz
+    version: 0.6.0
   - apiVersion: v2
     appVersion: 36.0.5
     created: "2026-10-22T22:49:59.518804568Z"
@@ -801,6 +855,20 @@ entries:
     version: 0.1.0
   sentinel:
   - apiVersion: v2
+    appVersion: 37.0.0
+    created: "2026-12-11T10:33:52.123283758Z"
+    description: A Helm chart for Kubernetes
+    digest: a196011a7d4d7d74bfe424ff6f82461ca95570a366412c6560df5579533df867
+    maintainers:
+    - email: ronny@no42.org
+      name: indigo423
+      url: https://github.com/indigo423
+    name: sentinel
+    type: application
+    urls:
+    - https://github.com/labmonkeys-space/opennms-helm-charts/releases/download/sentinel-0.6.0/sentinel-0.6.0.tgz
+    version: 0.6.0
+  - apiVersion: v2
     appVersion: 36.0.5
     created: "2026-10-22T22:49:59.797869026Z"
     description: A Helm chart for Kubernetes
@@ -1010,4 +1078,4 @@ entries:
     urls:
     - https://github.com/labmonkeys-space/opennms-helm-charts/releases/download/sentinel-0.1.0/sentinel-0.1.0.tgz
     version: 0.1.0
-generated: "2026-10-22T22:49:59.798316997Z"
+generated: "2026-12-11T10:33:52.123498692Z"
