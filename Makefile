@@ -12,6 +12,9 @@ README_LOG             := $(BUILD_DIR)/readme.log
 RENDER_LOG             := $(BUILD_DIR)/render.log
 RENDER_OUTPUT          := $(BUILD_DIR)/chart-output.yaml
 CNPG_INSTALL_LOGOUTPUT := $(BUILD_DIR)/cnpg-install.log
+# CloudNativePG operator chart for the test database. Dependabot cannot see
+# this pin, so bump it by hand: helm search repo cnpg/cloudnative-pg
+CNPG_CHART_VERSION     := 0.30.0
 
 .PHONY: help
 help:
@@ -278,7 +281,7 @@ install-postgres: kind-create
 	@helm repo add cnpg https://cloudnative-pg.github.io/charts 2>&1>$(CNPG_INSTALL_LOGOUTPUT) || { cat $(CNPG_INSTALL_LOGOUTPUT); exit 1; }
 	@echo "$(OK)"
 	@echo -n "🚀 Install CNPG operator      ... "
-	@helm upgrade --install cnpg --namespace cnpg-system --create-namespace cnpg/cloudnative-pg 2>&1>>$(CNPG_INSTALL_LOGOUTPUT) || { cat $(CNPG_INSTALL_LOGOUTPUT); exit 1; }
+	@helm upgrade --install cnpg --namespace cnpg-system --create-namespace --version $(CNPG_CHART_VERSION) cnpg/cloudnative-pg 2>&1>>$(CNPG_INSTALL_LOGOUTPUT) || { cat $(CNPG_INSTALL_LOGOUTPUT); exit 1; }
 	@echo "$(OK)"
 	@echo -n "🚀 Create super user secret   ... "
 	@kubectl apply -f stubs/postgres/secret-superuser.yaml 2>&1>>$(CNPG_INSTALL_LOGOUTPUT) || { cat $(CNPG_INSTALL_LOGOUTPUT); exit 1; }
