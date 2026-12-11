@@ -6,18 +6,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). All
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-11
+
 ### Changed
 
-- **All four charts**: `appVersion` bumped `36.0.5` → **`37.0.0`** (upstream OpenNMS Horizon), lock-step. The default `opennms/horizon`, `opennms/minion` and `opennms/sentinel` image tags follow `appVersion`, so pods pull `37.0.0` on the next roll.
+- **All four charts**: `appVersion` bumped `36.0.5` → **`37.0.0`** (upstream OpenNMS Horizon), lock-step. The default `opennms/horizon`, `opennms/minion` and `opennms/sentinel` image tags follow `appVersion`, so pods pull `37.0.0` on the next roll. ([#65](https://github.com/labmonkeys-space/opennms-helm-charts/pull/65))
+- **`core`**: `webAdmin.image` (onmsctl) bumped `0.6.2` → `0.6.3`, a rebuild with no CLI changes. ([#58](https://github.com/labmonkeys-space/opennms-helm-charts/pull/58))
+- **`core`**: config-renderer init image `docker.io/alpine` bumped `3.24` → `3.25`. ([#63](https://github.com/labmonkeys-space/opennms-helm-charts/pull/63))
+- **All four charts**: chart `version` bumped `0.5.2` → **`0.6.0`**. Umbrella `dependencies` strict-pinned to `=0.6.0`.
 
 ### Removed
 
-- **`core`, `minion`, `sentinel`**: the `<release>-confd-overlay` ConfigMaps and their mounts. Horizon 37 images no longer ship confd. The Minion and Sentinel 37 entrypoints refuse to start while `minion-config.yaml` or `sentinel-config.yaml` exists, and the charts mounted an empty one.
-- **`core`**: the `daemons.actiond` and `daemons.statsd` toggles. Horizon 37 removed both daemons, so their `CORE_SERVICE_*_ENABLED` variables do nothing.
+- **`core`, `minion`, `sentinel`**: the `<release>-confd-overlay` ConfigMaps and their mounts. Horizon 37 images no longer ship confd. The Minion and Sentinel 37 entrypoints refuse to start while `minion-config.yaml` or `sentinel-config.yaml` exists, and the charts mounted an empty one. ([#65](https://github.com/labmonkeys-space/opennms-helm-charts/pull/65))
+- **`core`**: the `daemons.actiond` and `daemons.statsd` toggles. Horizon 37 removed both daemons, so their `CORE_SERVICE_*_ENABLED` variables do nothing. ([#65](https://github.com/labmonkeys-space/opennms-helm-charts/pull/65))
 
-### Upgrade impact (0.5.x → next)
+### Upgrade impact (0.5.x → 0.6.0)
 
-- **Horizon 37 only.** These charts no longer start Horizon 36 images, because the 36 entrypoints expect the confd file. To keep running 36, stay on chart 0.5.x. Review the upstream 37.0.0 release notes before upgrading production.
+- **Horizon 37 only.** These charts no longer start Horizon 36 images, because the 36 entrypoints expect the confd file. To keep running 36, stay on chart 0.5.2. Review the upstream 37.0.0 release notes before upgrading production.
 - **Delete `daemons.actiond` and `daemons.statsd` from your values.** If either is set, `helm upgrade` fails with `unknown daemon`.
 
 ## [0.5.2] — 2026-10-23
@@ -334,7 +339,8 @@ First published release of the OpenNMS Helm Charts.
 - `core.postgresql.host` defaults to a CNPG-specific hostname (`cluster-helm-lint-rw.default.svc.cluster.local`) used by the in-repo chart-testing flow. Production users must set `postgresql.host` explicitly — the chart fails template-time on missing host.
 - The optional `prometheus-remote-writer` plugin is downloaded from GitHub Releases at every pod start when enabled. Air-gapped clusters override `prometheusRemoteWriter.kar.url` to an internal mirror.
 
-[Unreleased]: https://github.com/labmonkeys-space/opennms-helm-charts/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/labmonkeys-space/opennms-helm-charts/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/labmonkeys-space/opennms-helm-charts/compare/v0.5.2...v0.6.0
 [0.5.2]: https://github.com/labmonkeys-space/opennms-helm-charts/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/labmonkeys-space/opennms-helm-charts/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/labmonkeys-space/opennms-helm-charts/compare/v0.4.0...v0.5.0
