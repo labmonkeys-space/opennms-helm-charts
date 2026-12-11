@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). All
 
 ## [Unreleased]
 
+### Changed
+
+- **All four charts**: `appVersion` bumped `36.0.5` → **`37.0.0`** (upstream OpenNMS Horizon), lock-step. The default `opennms/horizon`, `opennms/minion` and `opennms/sentinel` image tags follow `appVersion`, so pods pull `37.0.0` on the next roll.
+
+### Removed
+
+- **`core`, `minion`, `sentinel`**: the `<release>-confd-overlay` ConfigMaps and their mounts. Horizon 37 images no longer ship confd. The Minion and Sentinel 37 entrypoints refuse to start while `minion-config.yaml` or `sentinel-config.yaml` exists, and the charts mounted an empty one.
+- **`core`**: the `daemons.actiond` and `daemons.statsd` toggles. Horizon 37 removed both daemons, so their `CORE_SERVICE_*_ENABLED` variables do nothing.
+
+### Upgrade impact (0.5.x → next)
+
+- **Horizon 37 only.** These charts no longer start Horizon 36 images, because the 36 entrypoints expect the confd file. To keep running 36, stay on chart 0.5.x. Review the upstream 37.0.0 release notes before upgrading production.
+- **Delete `daemons.actiond` and `daemons.statsd` from your values.** If either is set, `helm upgrade` fails with `unknown daemon`.
+
 ## [0.5.2] — 2026-10-23
 
 ### Changed
