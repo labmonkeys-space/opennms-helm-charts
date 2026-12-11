@@ -1,9 +1,9 @@
 dependencies:
 - name: core
   repository: file://../core
-  version: 0.5.2
+  version: 0.6.0
 - name: sentinel
   repository: file://../sentinel
-  version: 0.5.2
-digest: sha256:eb48ec0a663ea9a2ceb94f0569ef9819dda4b3d636c8bf518edd19f91ccf7ed9
-generated: "2026-10-23T00:28:17.584016+02:00"
+  version: 0.6.0
+digest: sha256:8b7776c17baf999bdfc23d0ccede877cef695a84a38997651e7686a623f914a4
+generated: "2026-12-11T10:53:53.111104+01:00"
