@@ -306,6 +306,25 @@ helm dep update charts/opennms-stack
 git add charts/opennms-stack/Chart.yaml charts/opennms-stack/Chart.lock
 ```
 
+**The release workflow failed in "Push and sign packaged charts on GHCR".**
+The GitHub Releases and `index.yaml` already exist, so "Re-run failed jobs" fails in chart-releaser.
+The workflow retries `cosign sign` five times, so this usually means Rekor (sigstore) is down for longer.
+Wait until it recovers, then reset the release and re-run:
+
+```bash
+# Delete each chart's Release and its <chart>-X.Y.Z tag
+for c in core minion sentinel opennms-stack; do gh release delete "$c-X.Y.Z" --cleanup-tag --yes; done
+# Revert the gh-pages commit that added the X.Y.Z entries (revert, never force-push)
+git fetch origin gh-pages && git log --oneline -3 origin/gh-pages
+git worktree add /tmp/gh-pages origin/gh-pages
+git -C /tmp/gh-pages revert --no-edit -s <commit> && git -C /tmp/gh-pages push origin HEAD:gh-pages
+git worktree remove /tmp/gh-pages
+gh run rerun <run-id> --failed
+```
+
+`helm package` is not reproducible across runs, so the re-run pushes new OCI digests and new `.tgz` files.
+The signatures and provenance from the re-run match the published files.
+
 **The release workflow failed mid-way; some charts published, some
 didn't.**
 The two publish legs (Pages, OCI) run in sequence. If the OCI leg
