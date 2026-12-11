@@ -99,9 +99,6 @@ spec:
             {{- toYaml . | nindent 12 }}
           {{- end }}
           volumeMounts:
-            - name: confd-overlay
-              mountPath: /opt/minion/minion-config.yaml
-              subPath: minion-config.yaml
             - name: etc-overlay
               mountPath: /opt/minion-etc-overlay
             - name: minion-data
@@ -118,9 +115,6 @@ spec:
         - name: config-templates
           configMap:
             name: {{ include "minion.fullname" . }}-config-templates
-        - name: confd-overlay
-          configMap:
-            name: {{ include "minion.fullname" . }}-confd-overlay
         - name: etc-overlay
           emptyDir: {}
         {{- if not .Values.persistence.enabled }}

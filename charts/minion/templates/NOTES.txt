@@ -40,7 +40,7 @@ When unset, the chart starts Minion in `-f` mode (no SCV registration) —
 useful for local lab installs.
 
 ==============================================================================
-3. The chart uses an etc-overlay, not confd
+3. The chart uses an etc-overlay
 ==============================================================================
 Configuration .cfg, .properties, and .boot files are rendered by Helm and
 substituted at pod start by an envsubst init container. The chart writes the

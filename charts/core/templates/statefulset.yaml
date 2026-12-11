@@ -113,9 +113,6 @@ spec:
               value: {{ include "core.image" . | quote }}
             {{- end }}
           volumeMounts:
-            - name: confd-overlay
-              mountPath: /opt/opennms/horizon-config.yaml
-              subPath: horizon-config.yaml
             - name: etc-overlay
               mountPath: /opt/opennms-etc-overlay
             {{- if .Values.prometheusRemoteWriter.enabled }}
@@ -173,9 +170,6 @@ spec:
             {{- toYaml . | nindent 12 }}
           {{- end }}
           volumeMounts:
-            - name: confd-overlay
-              mountPath: /opt/opennms/horizon-config.yaml
-              subPath: horizon-config.yaml
             - name: etc-overlay
               mountPath: /opt/opennms-etc-overlay
             {{- if .Values.prometheusRemoteWriter.enabled }}
@@ -191,9 +185,6 @@ spec:
         - name: config-templates
           configMap:
             name: {{ include "core.fullname" . }}-config-templates
-        - name: confd-overlay
-          configMap:
-            name: {{ include "core.fullname" . }}-confd-overlay
         - name: etc-overlay
           emptyDir: {}
         {{- if .Values.prometheusRemoteWriter.enabled }}
